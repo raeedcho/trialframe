@@ -72,6 +72,10 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          additional_permissions: |
+            contents: read
+            issues: read
+            checks: read
           prompt: |
             Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }}. This is review round ${{ steps.ctx.outputs.round }}. The PR closes: ${{ steps.ctx.outputs.issues }}.
 
